@@ -26,6 +26,11 @@ def main():
     words = PLAN.split()
     assert len(words) == 120, f"plan is {len(words)} words, not exactly 120"
     assert 1 <= len(PLAN) <= 780, f"plan is {len(PLAN)} chars, outside the 1-780 gate"
+    lines = PLAN.strip().split("\n")
+    assert len(lines) == 6, f"plan has {len(lines)} lines, expected 5 steps + 1 why-line"
+    for i, line in enumerate(lines[:5], start=1):
+        assert line.startswith(f"{i}. "), f"step {i} is not numbered: {line[:40]!r}"
+    assert lines[5].startswith("Diluting"), "final line must explain why the fix works"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(PLAN)
